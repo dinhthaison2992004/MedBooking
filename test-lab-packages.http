@@ -1,0 +1,66 @@
+### Lab Packages CRUD API Test
+
+# Base URL
+@baseUrl = http://localhost:5000/api/lab-packages
+
+### 1. Get all lab packages
+GET {{baseUrl}}
+Content-Type: application/json
+
+### 2. Get all active lab packages only
+GET {{baseUrl}}?is_active=true
+Content-Type: application/json
+
+### 3. Get lab package by ID
+GET {{baseUrl}}/1
+Content-Type: application/json
+
+### 4. Create new lab package (Admin only)
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN
+
+{
+  "code": "PKG_001",
+  "name": "Gói xét nghiệm tổng quát",
+  "description": "Gói xét nghiệm cơ bản để kiểm tra sức khỏe tổng quát",
+  "price": 500000,
+  "tests": ["CBC", "GLUCOSE", "LIVER_FUNCTION", "KIDNEY_FUNCTION"],
+  "is_active": true
+}
+
+### 5. Create another lab package
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN
+
+{
+  "code": "PKG_002",
+  "name": "Gói xét nghiệm tiểu đường",
+  "description": "Gói xét nghiệm chuyên biệt cho bệnh tiểu đường",
+  "price": 750000,
+  "tests": ["GLUCOSE", "HBA1C", "INSULIN", "LIPID_PANEL"],
+  "is_active": true
+}
+
+### 6. Update lab package (Admin only)
+PUT {{baseUrl}}/1
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN
+
+{
+  "name": "Gói xét nghiệm tổng quát - Phiên bản mới",
+  "price": 550000,
+  "tests": ["CBC", "GLUCOSE", "LIVER_FUNCTION", "KIDNEY_FUNCTION", "THYROID"]
+}
+
+### 7. Deactivate lab package (Admin only)
+PATCH {{baseUrl}}/2/deactivate
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN
+
+### 8. Delete lab package (Admin only)
+DELETE {{baseUrl}}/2
+Content-Type: application/json
+Authorization: Bearer YOUR_ADMIN_TOKEN
+

@@ -1,0 +1,71 @@
+### Doctor Schedule API Test
+### Cần đăng nhập trước để lấy token
+
+### 1. Đăng nhập bác sĩ để lấy token
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "doctor@example.com",
+  "password": "password123"
+}
+
+### Lưu token vào biến @token
+@token = <paste_token_here>
+
+### 2. Lấy danh sách phòng khám
+GET http://localhost:5000/api/doctor-schedules/rooms
+Authorization: Bearer {{token}}
+
+### 3. Đăng ký lịch làm việc tuần tiếp theo
+POST http://localhost:5000/api/doctor-schedules/register-weekly
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "weekDates": [
+    "2024-12-23",
+    "2024-12-24",
+    "2024-12-25",
+    "2024-12-26",
+    "2024-12-27",
+    "2024-12-28"
+  ],
+  "start_time": "08:00",
+  "end_time": "17:00",
+  "slot_minutes": 60,
+  "capacity": 5,
+  "room_id": 1
+}
+
+### 4. Xem lịch làm việc của tôi
+GET http://localhost:5000/api/doctor-schedules/my-schedules
+Authorization: Bearer {{token}}
+
+### 5. Xem lịch trong khoảng thời gian
+GET http://localhost:5000/api/doctor-schedules/my-schedules?fromDate=2024-12-01&toDate=2024-12-31
+Authorization: Bearer {{token}}
+
+### 6. Cập nhật một ngày trong lịch (thay :id bằng ID thực tế)
+PUT http://localhost:5000/api/doctor-schedules/:id
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "start_time": "07:00",
+  "end_time": "18:00",
+  "slot_minutes": 30,
+  "capacity": 10,
+  "room_id": 1,
+  "action": "update"
+}
+
+### 7. Xóa một ngày trong lịch (thay :id bằng ID thực tế)
+PUT http://localhost:5000/api/doctor-schedules/:id
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": "delete"
+}
+
